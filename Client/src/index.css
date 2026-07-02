@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color: #152118;
+    background:
+      radial-gradient(circle at top left, rgba(212, 113, 26, 0.16), transparent 28%),
+      radial-gradient(circle at top right, rgba(212, 175, 55, 0.14), transparent 24%),
+      linear-gradient(180deg, #f9f6f0 0%, #eef3ee 100%);
+  }
+
+  * {
+    @apply border-white/10;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream font-body text-ink antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  ::selection {
+    @apply bg-saffron text-white;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-saffron ring-offset-2 ring-offset-cream;
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.animate-marquee {
+  display: inline-block;
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.glass {
+  @apply border border-white/20 bg-white/80 shadow-lg backdrop-blur-md;
+}
+
+.gradient-text {
+  @apply bg-gradient-to-r from-saffron to-safel bg-clip-text text-transparent;
+}
+
+.hover-card {
+  @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
+}
+
+.page-shell {
+  @apply relative overflow-hidden;
+}
+
+.page-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.55), transparent 40%),
+    radial-gradient(circle at 20% 15%, rgba(212, 113, 26, 0.12), transparent 18%);
+  pointer-events: none;
+}
+
+.section-wrap {
+  @apply relative container mx-auto px-6 md:px-10;
+}
+
+.section-kicker {
+  @apply inline-flex items-center gap-2 rounded-full bg-white/70 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.24em] text-saffron shadow-soft backdrop-blur;
+}
+
+.section-title {
+  @apply text-4xl font-bold text-pine md:text-5xl;
+}
+
+.section-copy {
+  @apply text-base leading-7 text-gray-600 md:text-lg;
+}
+
+.surface-panel {
+  @apply rounded-[28px] border border-white/70 bg-white/80 shadow-soft backdrop-blur;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-pine px-6 py-3 text-sm font-bold text-white shadow-lg shadow-pine/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-pine2;
+}
+
+.btn-accent {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-saffron px-6 py-3 text-sm font-bold text-white shadow-lg shadow-saffron/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-safel;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-pine/15 bg-white/70 px-6 py-3 text-sm font-bold text-pine backdrop-blur transition-all duration-300 hover:border-saffron/30 hover:text-saffron;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

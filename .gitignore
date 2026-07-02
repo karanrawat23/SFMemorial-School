@@ -1,0 +1,11 @@
+.agents/
+SFMemorial-School/
+
+Client/node_modules/
+Client/dist/
+
+server/node_modules/
+server/.env
+
+.DS_Store
+Thumbs.db
